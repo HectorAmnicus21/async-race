@@ -1,0 +1,107 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f4f4f4;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.app__nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.app__nav button.active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.garage-page__panel {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.car-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.garage-page__race-controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.car-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+}
+
+.car-item__controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.car-item__track {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.pagination {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 6px;
+  text-align: left;
+}
+
+.garage-page__winner-banner {
+  font-size: 20px;
+  font-weight: bold;
+  background: #fff3cd;
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+.car-item__engine-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 500px) {
+  .car-form {
+    flex-direction: column;
+  }
+
+  .car-item__controls {
+    flex-wrap: wrap;
+  }
+}
