@@ -17,7 +17,7 @@ export interface CarItemHandle {
   stop: () => Promise<void>;
 }
 
-const TRACK_DISTANCE_PX = 500;
+const CAR_WIDTH_PX = 60;
 
 // eslint-disable-next-line react/display-name
 const CarItem = forwardRef<CarItemHandle, CarItemProps>(({
@@ -26,15 +26,25 @@ const CarItem = forwardRef<CarItemHandle, CarItemProps>(({
   const [isDriving, setIsDriving] = useState(false);
   const [isBroken, setIsBroken] = useState(false);
   const carRef = useRef<HTMLDivElement>(null);
+  const roadRef = useRef<HTMLDivElement>(null);
   const startTimeRef = useRef<number>(0);
   const durationRef = useRef<number>(0);
+  const trackDistanceRef = useRef<number>(0);
+
+  // Measures the actual available width on THIS user's screen, instead of a
+  // fixed pixel value — so the animation fits correctly down to 500px wide
+  // screens (and any width above that) without the car overshooting the track.
+  const measureTrackDistance = (): number => {
+    const roadWidth = roadRef.current?.clientWidth ?? 0;
+    return Math.max(roadWidth - CAR_WIDTH_PX, 0);
+  };
 
   const freezeAtCurrentPosition = (): void => {
     const el = carRef.current;
     if (!el) return;
     const elapsed = performance.now() - startTimeRef.current;
     const progress = Math.min(elapsed / durationRef.current, 1);
-    const currentX = TRACK_DISTANCE_PX * progress;
+    const currentX = trackDistanceRef.current * progress;
     el.style.transition = 'none';
     el.style.transform = `translateX(${currentX}px)`;
   };
@@ -45,14 +55,14 @@ const CarItem = forwardRef<CarItemHandle, CarItemProps>(({
     const durationMs = distance / velocity;
     durationRef.current = durationMs;
     startTimeRef.current = performance.now();
+    trackDistanceRef.current = measureTrackDistance();
 
     setIsDriving(true);
-    // Apply the animation on the next frame so the transition kicks in
     requestAnimationFrame(() => {
       const el = carRef.current;
       if (!el) return;
       el.style.transition = `transform ${durationMs}ms linear`;
-      el.style.transform = `translateX(${TRACK_DISTANCE_PX}px)`;
+      el.style.transform = `translateX(${trackDistanceRef.current}px)`;
     });
 
     const driveResult = await carsApi.driveEngine(car.id);
@@ -107,12 +117,14 @@ const CarItem = forwardRef<CarItemHandle, CarItemProps>(({
         >
           B
         </button>
-        <div ref={carRef} style={{ display: 'inline-block' }}>
-          <svg width="60" height="40" viewBox="0 0 60 40" aria-label={car.name}>
-            <rect x="5" y="15" width="50" height="15" rx="4" fill={isBroken ? '#999' : car.color} />
-            <circle cx="15" cy="32" r="5" fill="#333" />
-            <circle cx="45" cy="32" r="5" fill="#333" />
-          </svg>
+        <div ref={roadRef} className="car-item__road">
+          <div ref={carRef} className="car-item__car-wrapper">
+            <svg width="60" height="40" viewBox="0 0 60 40" aria-label={car.name}>
+              <rect x="5" y="15" width="50" height="15" rx="4" fill={isBroken ? '#999' : car.color} />
+              <circle cx="15" cy="32" r="5" fill="#333" />
+              <circle cx="45" cy="32" r="5" fill="#333" />
+            </svg>
+          </div>
         </div>
       </div>
     </div>

@@ -62,8 +62,18 @@ body {
   display: flex;
   gap: 8px;
   align-items: center;
+  width: 100%;
 }
 
+.car-item__road {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.car-item__car-wrapper {
+  display: inline-block;
+}
 .pagination {
   display: flex;
   gap: 8px;
