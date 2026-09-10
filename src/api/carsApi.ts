@@ -2,7 +2,7 @@ import type {
   Car, CreateCarDto, EngineResponse, EngineStatus,
 } from '../types/car';
 
-const BASE_URL = 'http://127.0.0.1:3000';
+const BASE_URL = import.meta.env.VITE_API_URL;
 const GARAGE_URL = `${BASE_URL}/garage`;
 const ENGINE_URL = `${BASE_URL}/engine`;
 

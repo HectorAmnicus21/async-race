@@ -5,7 +5,7 @@
 
 ## Run locally
 
-1. Clone and run the mock server: `git clone https://github.com/mikhama/async-race-api.git`, then `npm install && npm start` (runs on `http://127.0.0.1:3000`)
+1. Clone and run the mock server: `git clone https://github.com/mikhama/async-race-api.git`, then `npm install && npm start` (runs on `VITE_API_URL=https://async-race-api-production-499f.up.railway.app`)
 2. In this repo: `npm install && npm run dev`
 
 ## Checklist
