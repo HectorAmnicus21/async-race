@@ -1,6 +1,9 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import * as carsApi from '../../api/carsApi';
+import * as winnersApi from '../../api/winnersApi';
 import type { Car, CreateCarDto } from '../../types/car';
+import { randomCarDto } from '../../utils/randomCar';
+
 
 export const CARS_PER_PAGE = 7;
 
@@ -39,23 +42,10 @@ export const removeCar = createAsyncThunk(
   'cars/remove',
   async (id: number) => {
     await carsApi.deleteCar(id);
+    await winnersApi.deleteWinner(id);
     return id;
   },
 );
-
-const NAME_PARTS_A = ['Tesla', 'Ford', 'BMW', 'Toyota', 'Audi', 'Kia', 'Honda', 'Lada', 'Volvo', 'Mazda'];
-const NAME_PARTS_B = ['Model S', 'Mustang', 'X5', 'Corolla', 'A4', 'Rio', 'Civic', 'Vesta', 'XC90', 'CX-5'];
-
-function randomColor(): string {
-  const hex = Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0');
-  return `#${hex}`;
-}
-
-function randomCarDto(): CreateCarDto {
-  const a = NAME_PARTS_A[Math.floor(Math.random() * NAME_PARTS_A.length)];
-  const b = NAME_PARTS_B[Math.floor(Math.random() * NAME_PARTS_B.length)];
-  return { name: `${a} ${b}`, color: randomColor() };
-}
 
 export const generateRandomCars = createAsyncThunk(
   'cars/generateRandom',

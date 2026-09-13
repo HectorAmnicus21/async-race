@@ -52,6 +52,11 @@ body {
   border-bottom: 1px solid #ddd;
 }
 
+.car-item--selected {
+  background: #e8f0fe;
+  border-left: 4px solid #1a73e8;
+}
+
 .car-item__controls {
   display: flex;
   gap: 8px;
@@ -69,6 +74,7 @@ body {
   position: relative;
   flex: 1 1 auto;
   min-width: 0;
+  border-bottom: 2px solid #333;
 }
 
 .car-item__car-wrapper {

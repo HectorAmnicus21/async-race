@@ -10,6 +10,7 @@ interface CarItemProps {
   onDelete: (id: number) => void;
   onFinish: (id: number, timeSeconds: number) => void;
   disabled: boolean;
+  isSelected: boolean;
 }
 
 export interface CarItemHandle {
@@ -21,7 +22,7 @@ const CAR_WIDTH_PX = 60;
 
 // eslint-disable-next-line react/display-name
 const CarItem = forwardRef<CarItemHandle, CarItemProps>(({
-  car, onSelect, onDelete, onFinish, disabled,
+  car, onSelect, onDelete, onFinish, disabled, isSelected
 }, ref) => {
   const [isDriving, setIsDriving] = useState(false);
   const [isBroken, setIsBroken] = useState(false);
@@ -30,6 +31,7 @@ const CarItem = forwardRef<CarItemHandle, CarItemProps>(({
   const startTimeRef = useRef<number>(0);
   const durationRef = useRef<number>(0);
   const trackDistanceRef = useRef<number>(0);
+  const stoppedRef = useRef(false);
 
   // Measures the actual available width on THIS user's screen, instead of a
   // fixed pixel value — so the animation fits correctly down to 500px wide
@@ -50,6 +52,7 @@ const CarItem = forwardRef<CarItemHandle, CarItemProps>(({
   };
 
   const start = async (): Promise<void> => {
+    stoppedRef.current = false;
     setIsBroken(false);
     const { velocity, distance } = await carsApi.switchEngine(car.id, 'started');
     const durationMs = distance / velocity;
@@ -66,6 +69,7 @@ const CarItem = forwardRef<CarItemHandle, CarItemProps>(({
     });
 
     const driveResult = await carsApi.driveEngine(car.id);
+    if (stoppedRef.current) return;
     if (driveResult === null || driveResult.success === false) {
       setIsBroken(true);
       freezeAtCurrentPosition();
@@ -74,11 +78,13 @@ const CarItem = forwardRef<CarItemHandle, CarItemProps>(({
 
     const remaining = durationMs - (performance.now() - startTimeRef.current);
     setTimeout(() => {
+      if (stoppedRef.current) return;
       onFinish(car.id, durationMs / 1000);
     }, Math.max(remaining, 0));
   };
 
   const stop = async (): Promise<void> => {
+    stoppedRef.current = true;
     await carsApi.switchEngine(car.id, 'stopped');
     setIsDriving(false);
     setIsBroken(false);
@@ -92,7 +98,7 @@ const CarItem = forwardRef<CarItemHandle, CarItemProps>(({
   useImperativeHandle(ref, () => ({ start, stop }));
 
   return (
-    <div className="car-item">
+    <div className={`car-item${isSelected ? ' car-item--selected' : ''}`}>
       <div className="car-item__controls">
         <button type="button" disabled={disabled} onClick={() => onSelect(car.id)}>Select</button>
         <button type="button" disabled={disabled} onClick={() => onDelete(car.id)}>Remove</button>

@@ -23,6 +23,8 @@ const CarForm: FC<CarFormProps> = ({
     event.preventDefault();
     if (!isValid) return;
     onSubmit({ name: name.trim(), color });
+    setName('');
+    setColor('#000000');
   };
 
   return (

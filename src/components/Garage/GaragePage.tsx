@@ -109,17 +109,18 @@ const GaragePage: FC = () => {
       ) : (
         cars.map((car) => (
           <CarItem
-            key={car.id}
-            car={car}
-            disabled={isRacing}
-            onSelect={(id) => dispatch(selectCar(id))}
-            onDelete={handleDelete}
-            onFinish={handleFinish}
-            ref={(handle) => {
-              if (handle) carRefs.current.set(car.id, handle);
-              else carRefs.current.delete(car.id);
-            }}
-          />
+          key={car.id}
+          car={car}
+          disabled={isRacing}
+          isSelected={car.id === selectedCarId}
+          onSelect={(id) => dispatch(selectCar(id))}
+          onDelete={handleDelete}
+          onFinish={handleFinish}
+          ref={(handle) => {
+         if (handle) carRefs.current.set(car.id, handle);
+         else carRefs.current.delete(car.id);
+         }}
+        />
         ))
       )}
       <Pagination
